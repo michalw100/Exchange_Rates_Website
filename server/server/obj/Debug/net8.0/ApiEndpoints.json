@@ -1,0 +1,28 @@
+[
+  {
+    "ContainingType": "server.Controllers.ExchangeRatesController",
+    "Method": "GetNames",
+    "RelativePath": "api/ExchangeRates/currencies",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "server.Controllers.ExchangeRatesController",
+    "Method": "GetRateByCurrency",
+    "RelativePath": "api/ExchangeRates/currency/{currency}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "currency",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
