@@ -74,8 +74,3 @@ The API server will start at [http://localhost:7082](http://localhost:7082)
 - For Docker setup, make sure Docker Desktop is running and ports 5173 and 7082 are available
 - Check the console logs in both client and server applications for error messages
 
-## Additional Notes
-
-- The Docker setup uses nginx to serve the client application
-- Development mode is enabled by default when running manually
-- API documentation is available at [http://localhost:7082/swagger](http://localhost:7082/swagger)
