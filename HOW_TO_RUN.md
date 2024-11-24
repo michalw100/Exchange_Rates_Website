@@ -12,7 +12,7 @@ This guide provides two methods to run the Currency Exchange Website: using Dock
 
 1. **Clone the Repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/michalw100/Exchange_Rates_Website.git
    cd exchange-rates-website
    ```
 
