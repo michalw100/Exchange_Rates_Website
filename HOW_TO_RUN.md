@@ -28,6 +28,8 @@ This guide provides two methods to run the Currency Exchange Website: using Dock
 3. **Access the Application**
    - Open your browser and navigate to [http://localhost:5173](http://localhost:5173)
    - The API server will be running on [http://localhost:7082](http://localhost:7082)
+   - [http://localhost:5150/api/ExchangeRates/currency/USD](http://localhost:5150/api/ExchangeRates/currency/USD)
+   - [http://localhost:5150/api/ExchangeRates/currencies](http://localhost:5150/api/ExchangeRates/currencies)
 
 4. **Stop the Services**
    ```bash
