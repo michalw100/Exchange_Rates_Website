@@ -41,7 +41,6 @@ This guide provides two methods to run the Currency Exchange Website: using Dock
 ### Prerequisites
 - [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) with ASP.NET Core workload
 - [Visual Studio Code](https://code.visualstudio.com/download)
-- [Node.js](https://nodejs.org/) (version 18 or later)
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 - Git installed
 
