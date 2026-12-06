@@ -9,6 +9,7 @@ const ExchangeRatesTable = ({ baseCurrency }) => {
   const [currenciesData, setCurrenciesData] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [searchText, setSearchText] = useState("");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -57,8 +58,20 @@ const ExchangeRatesTable = ({ baseCurrency }) => {
     [baseCurrency]
   );
 
+  const filteredCurrenciesData = useMemo(() => {
+    const normalizedSearchText = searchText.trim().toLowerCase();
+
+    if (!normalizedSearchText) {
+      return currenciesData;
+    }
+
+    return currenciesData.filter(({ currency }) =>
+      currency.toLowerCase().includes(normalizedSearchText)
+    );
+  }, [currenciesData, searchText]);
+
   const table = useReactTable({
-    data: currenciesData,
+    data: filteredCurrenciesData,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -78,8 +91,26 @@ const ExchangeRatesTable = ({ baseCurrency }) => {
 
   return (
     <Card className="overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-max table-auto text-left">
+      <div className="p-4">
+        <input
+          type="text"
+          value={searchText}
+          onChange={(event) => setSearchText(event.target.value)}
+          placeholder="Search currency..."
+          className="w-full rounded-md border border-gray-300 p-2 text-sm focus:border-blue-500 focus:outline-none"
+        />
+      </div>
+      {table.getRowModel().rows.length === 0 ? (
+        <Typography
+          variant="small"
+          color="blue-gray"
+          className="p-4 text-center font-normal"
+        >
+          No currencies found
+        </Typography>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-max table-auto text-left">
           <thead>
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
@@ -133,8 +164,9 @@ const ExchangeRatesTable = ({ baseCurrency }) => {
               </tr>
             ))}
           </tbody>
-        </table>
-      </div>
+          </table>
+        </div>
+      )}
     </Card>
   );
 };
